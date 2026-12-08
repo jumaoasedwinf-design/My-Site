@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get to Know You</title>
+  <link rel="stylesheet" href="STYLE.css">
+</head>
+<body>
+
+  <section id="home" class="page active">
+    <div class="card">
+      <h1>Let's get to know you</h1>
+      <p class="hint">Answer 4 quick questions.</p>
+      <!-- INLINE JS: onclick attribute written directly on the button -->
+      <button onclick="startWebsite()">Get started</button>
+    </div>
+  </section>
+
+  <section id="namePage" class="page">
+    <div class="card">
+      <p class="step">Question 1 of 4</p>
+      <h2>What's your full name?</h2>
+      <input type="text" id="fullName" placeholder="Enter your full name">
+      <div class="actions">
+        <span></span>
+        <button onclick="submitName()">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="agePage" class="page">
+    <div class="card">
+      <p class="step">Question 2 of 4</p>
+      <h2>How old are you?</h2>
+      <input type="number" id="age" placeholder="Enter your age" min="1" max="120">
+      <div class="actions">
+        <button class="back" onclick="showPage('namePage')">Back</button>
+        <button onclick="submitAge()">Next</button>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="locationPage" class="page">
+    <div class="card">
+      <p class="step">Question 3 of 4</p>
+      <h2>Where do you live?</h2>
+      <input type="text" id="location" placeholder="Town, city, or barangay">
+      <div class="actions">
+        <button class="back" onclick="showPage('agePage')">Back</button>
+        <button onclick="submitLocation()">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="statusPage" class="page">
+    <div class="card">
+      <p class="step">Question 4 of 4</p>
+      <h2>What's your relationship status?</h2>
+      <select id="status">
+        <option value="">Choose one</option>
+        <option>Single</option>
+        <option>Taken</option>
+        <option>It's complicated</option>
+        <option>Prefer not to say</option>
+      </select>
+      <div class="actions">
+        <button class="back" onclick="showPage('locationPage')">Back</button>
+        <button onclick="submitStatus()">Finish</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="finalPage" class="page">
+    <div class="final">
+
+      <div class="card result">
+        <p>Merry Christmass🎄</p>
+        <h2 id="hello">Hello!</h2>
+        <p class="label">Age</p>
+        <p class="value" id="outAge"></p>
+        <p class="age-message" id="ageMessage"></p>
+        <p class="label">Location</p>
+        <p class="value" id="outLocation"></p>
+        <p class="label">Relationship status</p>
+        <p class="value" id="outStatus"></p>
+        <p class="status-message" id="statusMessage"></p>
+        <button onclick="restartWebsite()">Start again</button>
+      </div>
+
+      <div class="video-box">
+        <!-- The video files are listed in script.js (the "videos" list at the top) -->
+        <video id="myVideo" controls playsinline></video>
+        <div class="video-bar">
+          <span id="videoCount"></span>
+          <button onclick="nextVideo()">NEXT VIDEO</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTERNAL JS: written inside the HTML file -->
+  <script>
+    // Changes the visible page
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(function (page) {
+        page.classList.remove("active");
+      });
+      document.getElementById(pageId).classList.add("active");
+    }
+
+    // Shows an alert if an input is empty
+    function validateInput(value, message) {
+      if (!String(value).trim()) {
+        alert(message);
+        return false;
+      }
+      return true;
+    }
+  </script>
+
+  <!-- EXTERNAL JS: loaded from the separate script.js file -->
+  <script src="SCRIPT.js"></script>
+</body>
+</html>
